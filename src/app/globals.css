@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0e100f;
+  --color-panel: #151816;
+  --color-panel-strong: #1c211d;
+  --color-line: #2a302b;
+  --color-line-strong: #3a423b;
+  --color-ink: #f2f0e9;
+  --color-muted: #a6ada3;
+  --color-signal: #c8f169;
+  --color-signal-strong: #d7f78b;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-signal);
+  color: var(--color-canvas);
+}
+
+@layer base {
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/*
+ * Focus rings must appear immediately. Tailwind's transition-colors utility
+ * includes outline-color, which would fade the ring in from the text color;
+ * keep surface transitions but exclude outline-color on focus.
+ */
+:where(a, button, summary, [tabindex]):focus-visible {
+  transition-property: color, background-color, border-color, text-decoration-color;
+}
+
+@media (forced-colors: active) {
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline-color: CanvasText;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 2px;
+  background-color: var(--color-signal);
+  padding: 0 1rem;
+  color: var(--color-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  transform: translateY(calc(-100% - 1.5rem));
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
